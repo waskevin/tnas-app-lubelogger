@@ -1,0 +1,10 @@
+services:
+  lubelogger:
+    image: hargata/lubelogger:v1.7.4
+    restart: unless-stopped
+    environment:
+      TZ: Asia/Shanghai
+    ports:
+      - "10040:8080"
+    volumes:
+      - ./data:/App/data

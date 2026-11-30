@@ -1,10 +1,10 @@
 # LubeLogger for TerraMaster TOS
 
-TOS 应用仓库说明：LubeLogger 的容器化部署与应用中心打包准备。
+LubeLogger  是面向 TerraMaster TOS 的应用说明与部署文档。
 
 ## 应用简介
 
-LubeLogger 是一个可在自有 NAS 上运行的容器应用。
+LubeLogger 是一个自托管车辆保养、维修和燃油里程记录器，默认使用嵌入式 LiteDB。
 
 - 上游项目：https://lubelogger.com
 - Docker 镜像：hargata/lubelogger:v1.7.4
@@ -25,7 +25,7 @@ LubeLogger 是一个可在自有 NAS 上运行的容器应用。
 docker run -d --name lubelogger --restart unless-stopped -e TZ=Asia/Shanghai hargata/lubelogger:v1.7.4
 ```
 
-如应用提供 Web UI，请根据上游文档和镜像暴露端口配置 TOS 应用端口映射；不要直接复用系统保留端口。数据目录应映射到 NAS 应用数据目录，以便升级和备份。
+官方 Docker 部署默认监听容器端口 8080，嵌入式数据库和应用数据保存在 `/App/data`；本 TOS 包映射宿主端口 10040，并持久化该目录。
 
 ## 配置与数据
 
@@ -39,7 +39,6 @@ docker run -d --name lubelogger --restart unless-stopped -e TZ=Asia/Shanghai har
 - 版本：固定版本标签，变更时更新说明。
 - 权限：默认不使用 privileged 和 host network。
 - 许可证：以 LubeLogger 上游项目许可证为准。
-- 本仓库仅包含 TerraMaster 应用说明与打包准备文件，不代表已提交 TerraMaster 审核。
 
 ## 相关链接
 
